@@ -1,0 +1,22 @@
+services:
+  web:
+    build: ./php
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    environment:
+      - API_URL=http://api:5000/search
+    networks:
+      - app_net
+
+  api:
+    build: ./python
+    env_file:
+      - .env
+    networks:
+      - app_net
+
+networks:
+  app_net:
+    driver: bridge
